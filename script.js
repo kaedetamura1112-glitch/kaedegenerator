@@ -40,8 +40,6 @@ const MESSAGES = {
 
 let lastMessage = '';
 let animating = false;
-let msgTimer = null;
-let imgTimer = null;
 
 function generate() {
   if (animating) return;
@@ -62,11 +60,10 @@ function generate() {
   showMessage(text, isRare);
   launchParticles(isRare);
 
-  // フェードアウト(220ms) + フェードイン(250ms) の完了後に再度押せるようにする
   setTimeout(() => {
     animating = false;
     btn.disabled = false;
-  }, 500);
+  }, 400);
 }
 
 function showMessage(text, isRare) {
@@ -76,32 +73,14 @@ function showMessage(text, isRare) {
   const iconWrap = document.getElementById('iconWrap');
   const iconEl   = document.getElementById('icon');
 
-  // 前回のタイマーが残っていればキャンセルして上書き
-  if (msgTimer) { clearTimeout(msgTimer); msgTimer = null; }
-  if (imgTimer) { clearTimeout(imgTimer); imgTimer = null; }
+  // 完全な文字列をそのまま一括表示（opacity操作なし、Safari安定優先）
+  msgEl.textContent = text;
+  iconEl.src = (text === "ぽっぽー🐣") ? IMAGES.rare : getRandomImage();
 
-  // メッセージをフェードで切り替え
-  msgEl.style.opacity = '0';
-  msgTimer = setTimeout(() => {
-    msgEl.textContent = text;
-    msgEl.style.opacity = '1';
-    msgTimer = null;
-  }, 220);
-
-  // 画像をフェードで切り替え（レアは必ず7.png）
-  iconEl.style.opacity = '0';
-  imgTimer = setTimeout(() => {
-    iconEl.src = (text === "ぽっぽー🐣") ? IMAGES.rare : getRandomImage();
-    iconEl.style.opacity = '1';
-    imgTimer = null;
-  }, 220);
-
-  // レアかどうかで見た目を切り替え
   if (isRare) {
     cardEl.classList.add('rare');
     iconWrap.classList.add('rare');
     badgeEl.classList.remove('visible');
-    // requestAnimationFrame は Safari で不安定なため setTimeout(16ms) に変更
     setTimeout(() => badgeEl.classList.add('visible'), 16);
   } else {
     cardEl.classList.remove('rare');
