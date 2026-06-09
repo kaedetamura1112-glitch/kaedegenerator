@@ -1,0 +1,201 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ede6f7 0%, #f9f4ee 60%, #fdf9f4 100%);
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ---- 背景の浮かぶ絵文字 ---- */
+.bg-deco {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-deco span {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.07;
+  animation: drift 20s infinite ease-in-out;
+}
+
+.bg-deco span:nth-child(1) { top: 8%;  left: 6%;  animation-duration: 18s; }
+.bg-deco span:nth-child(2) { top: 70%; left: 88%; animation-duration: 23s; animation-delay: -5s; }
+.bg-deco span:nth-child(3) { top: 85%; left: 15%; animation-duration: 26s; animation-delay: -11s; }
+.bg-deco span:nth-child(4) { top: 25%; left: 82%; animation-duration: 20s; animation-delay: -3s; }
+.bg-deco span:nth-child(5) { top: 50%; left: 50%; animation-duration: 30s; animation-delay: -8s; }
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%       { transform: translateY(-24px) rotate(180deg); }
+}
+
+/* ---- レイアウト ---- */
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.app-title {
+  font-size: 1.3rem;
+  color: #7a5f9a;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* ---- カード ---- */
+.card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 40px 28px 36px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 8px 32px rgba(180, 150, 220, 0.18);
+  border: 1px solid rgba(200, 175, 235, 0.3);
+  transition: box-shadow 0.4s ease, background 0.4s ease;
+}
+
+.card.rare {
+  background: rgba(255, 253, 240, 0.9);
+  box-shadow: 0 8px 32px rgba(255, 200, 80, 0.35),
+              0 0 0 2px rgba(255, 200, 80, 0.25);
+}
+
+/* ---- アイコン ---- */
+.icon-wrap {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e8dcf8, #f5e8f2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(180, 150, 220, 0.25);
+  transition: all 0.4s ease;
+}
+
+#icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.25s ease;
+}
+
+.icon-wrap.rare {
+  background: linear-gradient(135deg, #fff3cc, #ffe5f0);
+  box-shadow: 0 4px 20px rgba(255, 200, 80, 0.45);
+  animation: glow-pulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes glow-pulse {
+  from { box-shadow: 0 4px 16px rgba(255, 200, 80, 0.4); }
+  to   { box-shadow: 0 4px 36px rgba(255, 200, 80, 0.8), 0 0 0 5px rgba(255, 200, 80, 0.15); }
+}
+
+/* ---- レアバッジ ---- */
+.badge-wrap {
+  height: 26px;
+  display: flex;
+  align-items: center;
+}
+
+.badge {
+  display: none;
+  background: linear-gradient(135deg, #ffd700, #ffb347);
+  color: #7a5500;
+  padding: 4px 18px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  animation: pop-in 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.badge.visible { display: inline-block; }
+
+@keyframes pop-in {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* ---- メッセージ ---- */
+.message {
+  font-size: 1.25rem;
+  color: #5a4070;
+  text-align: center;
+  line-height: 1.9;
+  font-weight: 500;
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.25s ease;
+}
+
+/* ---- ボタン ---- */
+.btn {
+  background: linear-gradient(135deg, #c8b4e8, #b39cd0);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 34px;
+  font-size: 1rem;
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 16px rgba(175, 145, 215, 0.4);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(175, 145, 215, 0.5);
+}
+
+.btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 2px 8px rgba(175, 145, 215, 0.3);
+}
+
+/* ---- パーティクル ---- */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  user-select: none;
+  animation: float-up 1.6s ease-out forwards;
+}
+
+@keyframes float-up {
+  0%   { transform: translateY(0) scale(1);   opacity: 1; }
+  100% { transform: translateY(-320px) scale(0.3); opacity: 0; }
+}
