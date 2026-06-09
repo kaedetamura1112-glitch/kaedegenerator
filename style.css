@@ -180,6 +180,13 @@ body {
   box-shadow: 0 2px 8px rgba(175, 145, 215, 0.3);
 }
 
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
 /* ---- パーティクル ---- */
 .particles {
   position: fixed;
